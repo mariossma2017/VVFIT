@@ -4143,7 +4143,7 @@ const Planos = {
   },
   vigenteEm(iso) {
     const cfg = DB.getConfig();
-    const inicio3 = cfg.fase3Inicio || '2026-11-04';
+    const inicio3 = cfg.fase3Inicio || '2026-11-02';
     const inicio2 = cfg.fase2Inicio || '2026-10-06';
     if (iso >= inicio3) return this.ATIVO;
     if (iso >= inicio2) return PROTOCOLO_FASE2;
@@ -5301,7 +5301,7 @@ function renderVisaoTreinoDia() {
         })
         .join("")}
     </div>
-    <div class="card" id="card-cardio-dia">${renderRegistroCardio(Util.hojeISO())}</div>
+    <div class="card" id="card-cardio-dia">${renderRegistroCardio(diaISOparaEsteDia(dia))}</div>
     <div id="conteudo-dia-treino"></div>
   `;
 
@@ -5309,7 +5309,7 @@ function renderVisaoTreinoDia() {
     el.addEventListener("click", () => selecionarDiaTreino(el.getAttribute("data-dia")));
   });
 
-  ligarEventosRegistroCardio(Util.hojeISO());
+  ligarEventosRegistroCardio(diaISOparaEsteDia(dia));
   renderConteudoDia(dia);
 }
 
@@ -5329,7 +5329,7 @@ function renderRegistroCardio(data) {
 
   return `
     <div class="card-titulo-linha">
-      <h3>🚶 AEJ e cardio — hoje</h3>
+      <h3>🚶 AEJ e cardio — dia selecionado</h3>
       <span class="texto-suave">${Util.isoParaBR(data)}</span>
     </div>
     <p class="texto-suave">
@@ -5400,13 +5400,12 @@ function ligarEventosRegistroCardio(data) {
 }
 
 function diaISOparaEsteDia(diaSemanaAlvo) {
-  // retorna a data ISO mais recente (<= hoje) cujo dia da semana bate com diaSemanaAlvo
+  // A navegação semanal sempre aponta para a semana corrente, inclusive dias futuros.
+  // Isso impede que a Fase 2 apareça nos dias anteriores ao início da Fase 3.
   const hoje = Util.hojeISO();
-  for (let i = 0; i < 7; i++) {
-    const d = Util.addDias(hoje, -i);
-    if (Util.isoParaDiaSemana(d) === diaSemanaAlvo) return d;
-  }
-  return hoje;
+  const inicio = Util.inicioDaSemana(hoje);
+  const dias = ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"];
+  return Util.addDias(inicio, dias.indexOf(diaSemanaAlvo));
 }
 
 function selecionarDiaTreino(dia) {
@@ -5417,6 +5416,12 @@ function selecionarDiaTreino(dia) {
   document.querySelectorAll("#seletor-dias-treino .dia-pill").forEach((el) => {
     el.classList.toggle("selecionado", el.getAttribute("data-dia") === dia);
   });
+  const card = document.getElementById("card-cardio-dia");
+  if (card) {
+    const data = diaISOparaEsteDia(dia);
+    card.innerHTML = renderRegistroCardio(data);
+    ligarEventosRegistroCardio(data);
+  }
   renderConteudoDia(dia);
 }
 
@@ -5533,8 +5538,10 @@ function renderConteudoDia(dia) {
     el.innerHTML = `
       <div class="card texto-centro">
         <div class="emoji-lg">🌙</div>
-        <h2>Dia de descanso</h2>
-        <p class="texto-suave">Recuperação também é parte do protocolo. Aproveite para dormir bem e manter a hidratação em dia.</p>
+        <h2>${Util.escapeHtml(proto.nome)}</h2>
+        <p class="texto-suave">${Util.isoParaBR(diaISOparaEsteDia(dia))} · ${Util.escapeHtml(Planos.nomeFaseEm(diaISOparaEsteDia(dia)))}</p>
+        ${proto.cardio ? `<p><strong>Cardio previsto: ${Util.escapeHtml(proto.cardio.tempo)}</strong></p>` : ""}
+        <p class="texto-suave">Descanso de musculação. Mantenha a hidratação e registre o cardio realizado.</p>
       </div>
     `;
     return;
@@ -7142,14 +7149,14 @@ function renderPerfil() {
 /* ================= FASE DO PLANO ================= */
 function renderCardFase() {
   const cfg = DB.getConfig();
-  const inicio = cfg.fase3Inicio || '2026-11-04';
+  const inicio = cfg.fase3Inicio || '2026-11-02';
   const o = PROTOCOLO.orientacoes || {};
   return `
     <p class="texto-suave"><strong>Fase atual:</strong> ${Util.escapeHtml(PROTOCOLO.fase ? PROTOCOLO.fase.nome : "Plano")}</p>
     <p class="texto-suave"><strong>Fonte:</strong> ${Util.escapeHtml(PROTOCOLO.fase ? PROTOCOLO.fase.fonte : "—")}</p>
     <label for="fase-inicio">Data de início da Fase 3</label>
     <input type="date" id="fase-inicio" value="${inicio || ""}" max="${Util.hojeISO()}">
-    <p class="texto-suave">Datas anteriores seguem a Fase 2 ou Fase 1 conforme as datas configuradas. A Fase 3 começa em 04/11/2026 por padrão; ajuste se necessário.</p>
+    <p class="texto-suave">Datas anteriores seguem a Fase 2 ou Fase 1 conforme as datas configuradas. A Fase 3 começa em 02/11/2026 por padrão; ajuste se necessário.</p>
     <button type="button" class="btn btn-outline btn-pequeno mt-8" id="btn-salvar-fase-inicio">Salvar data de início</button>
     <div class="divider"></div>
     <div class="secao-titulo">Orientações do documento</div>
@@ -7188,7 +7195,7 @@ function ligarEventosFase() {
     btnFase.addEventListener("click", () => {
       const val = document.getElementById("fase-inicio").value || null;
       const cfg = DB.getConfig();
-      cfg.fase3Inicio = val || '2026-11-04';
+      cfg.fase3Inicio = val || '2026-11-02';
       if (cfg.fase3Inicio < (cfg.fase2Inicio || '2026-10-06')) {
         mostrarToast('A Fase 3 não pode começar antes da Fase 2.', 'erro');
         return;
