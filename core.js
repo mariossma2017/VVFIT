@@ -169,8 +169,10 @@ const Planos = {
   },
   vigenteEm(iso) {
     const cfg = DB.getConfig();
+    const inicio3 = cfg.fase3Inicio || '2026-11-04';
     const inicio2 = cfg.fase2Inicio || '2026-10-06';
-    if (iso >= inicio2) return this.ATIVO;
+    if (iso >= inicio3) return this.ATIVO;
+    if (iso >= inicio2) return PROTOCOLO_FASE2;
     const inicio1 = cfg.faseInicio;
     return !inicio1 || iso >= inicio1 ? PROTOCOLO_FASE1 : this.LEGADO;
   },
