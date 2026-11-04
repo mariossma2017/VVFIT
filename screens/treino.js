@@ -37,7 +37,7 @@ function renderVisaoTreinoDia() {
         })
         .join("")}
     </div>
-    <div class="card" id="card-cardio-dia">${renderRegistroCardio(Util.hojeISO())}</div>
+    <div class="card" id="card-cardio-dia">${renderRegistroCardio(diaISOparaEsteDia(dia))}</div>
     <div id="conteudo-dia-treino"></div>
   `;
 
@@ -45,7 +45,7 @@ function renderVisaoTreinoDia() {
     el.addEventListener("click", () => selecionarDiaTreino(el.getAttribute("data-dia")));
   });
 
-  ligarEventosRegistroCardio(Util.hojeISO());
+  ligarEventosRegistroCardio(diaISOparaEsteDia(dia));
   renderConteudoDia(dia);
 }
 
@@ -65,7 +65,7 @@ function renderRegistroCardio(data) {
 
   return `
     <div class="card-titulo-linha">
-      <h3>🚶 AEJ e cardio — hoje</h3>
+      <h3>🚶 AEJ e cardio — dia selecionado</h3>
       <span class="texto-suave">${Util.isoParaBR(data)}</span>
     </div>
     <p class="texto-suave">
@@ -136,13 +136,12 @@ function ligarEventosRegistroCardio(data) {
 }
 
 function diaISOparaEsteDia(diaSemanaAlvo) {
-  // retorna a data ISO mais recente (<= hoje) cujo dia da semana bate com diaSemanaAlvo
+  // A navegação semanal sempre aponta para a semana corrente, inclusive dias futuros.
+  // Isso impede que a Fase 2 apareça nos dias anteriores ao início da Fase 3.
   const hoje = Util.hojeISO();
-  for (let i = 0; i < 7; i++) {
-    const d = Util.addDias(hoje, -i);
-    if (Util.isoParaDiaSemana(d) === diaSemanaAlvo) return d;
-  }
-  return hoje;
+  const inicio = Util.inicioDaSemana(hoje);
+  const dias = ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"];
+  return Util.addDias(inicio, dias.indexOf(diaSemanaAlvo));
 }
 
 function selecionarDiaTreino(dia) {
@@ -153,6 +152,12 @@ function selecionarDiaTreino(dia) {
   document.querySelectorAll("#seletor-dias-treino .dia-pill").forEach((el) => {
     el.classList.toggle("selecionado", el.getAttribute("data-dia") === dia);
   });
+  const card = document.getElementById("card-cardio-dia");
+  if (card) {
+    const data = diaISOparaEsteDia(dia);
+    card.innerHTML = renderRegistroCardio(data);
+    ligarEventosRegistroCardio(data);
+  }
   renderConteudoDia(dia);
 }
 
@@ -269,8 +274,10 @@ function renderConteudoDia(dia) {
     el.innerHTML = `
       <div class="card texto-centro">
         <div class="emoji-lg">🌙</div>
-        <h2>Dia de descanso</h2>
-        <p class="texto-suave">Recuperação também é parte do protocolo. Aproveite para dormir bem e manter a hidratação em dia.</p>
+        <h2>${Util.escapeHtml(proto.nome)}</h2>
+        <p class="texto-suave">${Util.isoParaBR(diaISOparaEsteDia(dia))} · ${Util.escapeHtml(Planos.nomeFaseEm(diaISOparaEsteDia(dia)))}</p>
+        ${proto.cardio ? `<p><strong>Cardio previsto: ${Util.escapeHtml(proto.cardio.tempo)}</strong></p>` : ""}
+        <p class="texto-suave">Descanso de musculação. Mantenha a hidratação e registre o cardio realizado.</p>
       </div>
     `;
     return;
