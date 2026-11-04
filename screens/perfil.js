@@ -81,14 +81,14 @@ function renderPerfil() {
 /* ================= FASE DO PLANO ================= */
 function renderCardFase() {
   const cfg = DB.getConfig();
-  const inicio = cfg.fase3Inicio || '2026-11-04';
+  const inicio = cfg.fase3Inicio || '2026-11-02';
   const o = PROTOCOLO.orientacoes || {};
   return `
     <p class="texto-suave"><strong>Fase atual:</strong> ${Util.escapeHtml(PROTOCOLO.fase ? PROTOCOLO.fase.nome : "Plano")}</p>
     <p class="texto-suave"><strong>Fonte:</strong> ${Util.escapeHtml(PROTOCOLO.fase ? PROTOCOLO.fase.fonte : "—")}</p>
     <label for="fase-inicio">Data de início da Fase 3</label>
     <input type="date" id="fase-inicio" value="${inicio || ""}" max="${Util.hojeISO()}">
-    <p class="texto-suave">Datas anteriores seguem a Fase 2 ou Fase 1 conforme as datas configuradas. A Fase 3 começa em 04/11/2026 por padrão; ajuste se necessário.</p>
+    <p class="texto-suave">Datas anteriores seguem a Fase 2 ou Fase 1 conforme as datas configuradas. A Fase 3 começa em 02/11/2026 por padrão; ajuste se necessário.</p>
     <button type="button" class="btn btn-outline btn-pequeno mt-8" id="btn-salvar-fase-inicio">Salvar data de início</button>
     <div class="divider"></div>
     <div class="secao-titulo">Orientações do documento</div>
@@ -127,7 +127,7 @@ function ligarEventosFase() {
     btnFase.addEventListener("click", () => {
       const val = document.getElementById("fase-inicio").value || null;
       const cfg = DB.getConfig();
-      cfg.fase3Inicio = val || '2026-11-04';
+      cfg.fase3Inicio = val || '2026-11-02';
       if (cfg.fase3Inicio < (cfg.fase2Inicio || '2026-10-06')) {
         mostrarToast('A Fase 3 não pode começar antes da Fase 2.', 'erro');
         return;
