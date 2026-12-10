@@ -1,5 +1,942 @@
-/* VV FIT — Fase 3 (PLANO VERÔNICA 3.pdf); histórico da Fase 2 preservado. */
+/* VV FIT — Fase 4; fases anteriores preservadas. */
 const PROTOCOLO = {
+  "versao": "6.0",
+  "fase": {
+    "id": "fase4",
+    "nome": "Fase 4",
+    "fonte": "PLANO VERONICA 4.pdf",
+    "observacao": "Início configurável no Perfil. Histórico preservado."
+  },
+  "perfilBase": {
+    "idade": 36,
+    "alturaCm": 156,
+    "pesoInicialKg": 74,
+    "objetivo": "Redução de gordura com desenvolvimento de glúteo e posterior",
+    "frequenciaTreino": "5 dias de musculação por semana (segunda, terça, quarta, sexta e sábado)",
+    "diasTreino": [
+      "segunda",
+      "terca",
+      "quarta",
+      "sexta",
+      "sabado"
+    ],
+    "diasDescanso": [
+      "quinta",
+      "domingo"
+    ],
+    "horarioTreinoHabitual": "20:00",
+    "horarioSonoHabitual": "23:30"
+  },
+  "gastoEnergetico": null,
+  "macros": null,
+  "agua": {
+    "metaLitrosMin": 3.5,
+    "metaLitrosMax": 3.5,
+    "metaMlPadrao": 3500,
+    "chaMl": 0,
+    "chaTipo": "",
+    "observacao": "3,5 litros de água. Não utilizar açúcar nem óleo. Não ultrapassar 6 g de sal por dia."
+  },
+  "refeicoes": [
+    {
+      "id": "ref1",
+      "ordem": 1,
+      "nome": "1ª Refeição",
+      "horario": "",
+      "kcalAprox": null,
+      "finalidade": "",
+      "opcoes": [
+        {
+          "id": "opcao1",
+          "nome": "Composição",
+          "itens": [
+            {
+              "alimento": "Pão francês",
+              "quantidade": "1 unidade"
+            },
+            {
+              "alimento": "Ovo inteiro",
+              "quantidade": "1 unidade"
+            },
+            {
+              "alimento": "Ricota light",
+              "quantidade": "15 g"
+            },
+            {
+              "alimento": "Mamão + chia",
+              "quantidade": "100 g + 5 g"
+            },
+            {
+              "alimento": "Café preto (adoçante e leite desnatado opcionais)",
+              "quantidade": ""
+            }
+          ],
+          "totalAprox": null,
+          "observacao": ""
+        }
+      ],
+      "substituicoes": []
+    },
+    {
+      "id": "ref2",
+      "ordem": 2,
+      "nome": "2ª Refeição",
+      "horario": "",
+      "kcalAprox": null,
+      "finalidade": "",
+      "opcoes": [
+        {
+          "id": "opcao1",
+          "nome": "Composição",
+          "itens": [
+            {
+              "alimento": "Arroz cozido",
+              "quantidade": "50 g"
+            },
+            {
+              "alimento": "Feijão magro (2x na semana)",
+              "quantidade": "50 g"
+            },
+            {
+              "alimento": "Arroz cozido adicional (nos dias sem feijão)",
+              "quantidade": "50 g"
+            },
+            {
+              "alimento": "Peito de frango OU carne magra",
+              "quantidade": "100 g frango OU 80 g carne"
+            },
+            {
+              "alimento": "Salada verde",
+              "quantidade": "à vontade"
+            },
+            {
+              "alimento": "Abacaxi",
+              "quantidade": "100 g"
+            }
+          ],
+          "totalAprox": null,
+          "observacao": "Nos dias sem feijão, substituir por 50 g de arroz cozido."
+        }
+      ],
+      "substituicoes": []
+    },
+    {
+      "id": "ref3",
+      "ordem": 3,
+      "nome": "3ª Refeição",
+      "horario": "",
+      "kcalAprox": null,
+      "finalidade": "",
+      "opcoes": [
+        {
+          "id": "opcao1",
+          "nome": "Opção 1",
+          "itens": [
+            {
+              "alimento": "Mix de frutas (mamão, morango, maçã, pera)",
+              "quantidade": "100 g"
+            },
+            {
+              "alimento": "Iogurte desnatado",
+              "quantidade": "160 ml"
+            },
+            {
+              "alimento": "Whey protein",
+              "quantidade": "20 g"
+            }
+          ],
+          "totalAprox": null,
+          "observacao": ""
+        },
+        {
+          "id": "opcao2",
+          "nome": "Opção 2",
+          "itens": [
+            {
+              "alimento": "Frango OU carne moída magra",
+              "quantidade": "60 g frango OU 50 g carne"
+            },
+            {
+              "alimento": "Pão francês",
+              "quantidade": "1 unidade"
+            }
+          ],
+          "totalAprox": null,
+          "observacao": ""
+        }
+      ],
+      "substituicoes": []
+    },
+    {
+      "id": "ref4",
+      "ordem": 4,
+      "nome": "4ª Refeição — pré-treino",
+      "horario": "",
+      "kcalAprox": null,
+      "finalidade": "",
+      "opcoes": [
+        {
+          "id": "opcao1",
+          "nome": "Composição",
+          "itens": [
+            {
+              "alimento": "Torradinhas Magic Toast",
+              "quantidade": "6 unidades"
+            },
+            {
+              "alimento": "Doce de leite OU mel",
+              "quantidade": "15 g"
+            }
+          ],
+          "totalAprox": null,
+          "observacao": ""
+        }
+      ],
+      "substituicoes": []
+    },
+    {
+      "id": "ref5",
+      "ordem": 5,
+      "nome": "5ª Refeição",
+      "horario": "",
+      "kcalAprox": null,
+      "finalidade": "",
+      "opcoes": [
+        {
+          "id": "opcao1",
+          "nome": "Composição",
+          "itens": [
+            {
+              "alimento": "Peito de frango OU carne magra",
+              "quantidade": "100 g frango OU 80 g carne"
+            },
+            {
+              "alimento": "Mix de legumes (cenoura, beterraba, abobrinha)",
+              "quantidade": "150 g"
+            },
+            {
+              "alimento": "Azeite virgem",
+              "quantidade": "5 g"
+            }
+          ],
+          "totalAprox": null,
+          "observacao": ""
+        }
+      ],
+      "substituicoes": []
+    }
+  ],
+  "suplementacao": {
+    "aviso": "Transcrição informativa do plano Fase 4. Confirme as doses com o profissional responsável, especialmente a soma de cafeína do pré-AEJ e pré-treino (410 mg se ambos usados no mesmo dia).",
+    "blocos": [
+      {
+        "titulo": "Pré AEJ",
+        "itens": [
+          "500 ml de água",
+          "200 mg de cafeína"
+        ]
+      },
+      {
+        "titulo": "1ª refeição",
+        "itens": [
+          "1 cápsula de multivitamínico + 1 g de vitamina C",
+          "500 mg Morosil",
+          "200 mg magnésio dimalato"
+        ]
+      },
+      {
+        "titulo": "Antes de dormir",
+        "itens": [
+          "3 cápsulas de ômega 3"
+        ]
+      },
+      {
+        "titulo": "Pré-treino (opções)",
+        "itens": [
+          "210 mg cafeína OU pré-treino opcional (15 min antes do treino)"
+        ]
+      },
+      {
+        "titulo": "Intra-treino",
+        "itens": [
+          "1 litro de água",
+          "1 g de sal",
+          "7 g de creatina",
+          "7 g de EAAS 9 (aminoácido)"
+        ]
+      }
+    ]
+  },
+  "orientacoes": {
+    "hidratacao": "3,5 litros de água. Não utilizar açúcar nem óleo. Não ultrapassar 6 g de sal por dia.",
+    "descansoEntreSeries": "40 segundos em séries normais; 45 segundos em bi-séries.",
+    "treino": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade.",
+    "refeicaoLivre": "1 refeição livre na semana a cada 2 semanas (após avaliação).",
+    "feedback": "Enviar feedback a cada 2 semanas, em jejum, no sábado ou domingo."
+  },
+  "aej": {
+    "dias": [
+      "quinta",
+      "domingo"
+    ],
+    "minutos": 50,
+    "observacao": "50 min de AEJ na quinta-feira e domingo."
+  },
+  "treinos": {
+    "segunda": {
+      "diaSemana": "segunda",
+      "label": "Segunda-feira",
+      "tipo": "treino",
+      "nome": "Quadríceps + Posterior + Glúteo",
+      "grupos": [
+        "Quadríceps",
+        "Posterior",
+        "Glúteo"
+      ],
+      "objetivoDia": "",
+      "observacaoDia": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade. 40 segundos em séries normais; 45 segundos em bi-séries.",
+      "aquecimento": {
+        "equipamento": "Mobilidade",
+        "tempo": "5 min",
+        "intensidade": ""
+      },
+      "exercicios": [
+        {
+          "ordem": 1,
+          "nome": "Agachamento smith",
+          "esquema": "1x20",
+          "series": null,
+          "repeticoes": "1x20",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 2,
+          "nome": "Agachamento smith + sumô halter",
+          "esquema": "4x10+10",
+          "series": null,
+          "repeticoes": "4x10+10",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 3,
+          "nome": "Leg 45 pés juntos + leg 45 pés afastados",
+          "esquema": "3x12+12",
+          "series": null,
+          "repeticoes": "3x12+12",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 4,
+          "nome": "Cadeira ou mesa flexora + stiff halter",
+          "esquema": "3x12+10",
+          "series": null,
+          "repeticoes": "3x12+10",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 5,
+          "nome": "Elevação pélvica",
+          "esquema": "1x15 + 4x12 (2 tempos)",
+          "series": null,
+          "repeticoes": "1x15 + 4x12 (2 tempos)",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 6,
+          "nome": "Cadeira extensora",
+          "esquema": "4x10 (2 segundos pico de contração)",
+          "series": null,
+          "repeticoes": "4x10 (2 segundos pico de contração)",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        }
+      ],
+      "cardio": null,
+      "progressao": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade."
+    },
+    "terca": {
+      "diaSemana": "terca",
+      "label": "Terça-feira",
+      "tipo": "treino",
+      "nome": "Upper + ABD",
+      "grupos": [
+        "Upper",
+        "Abdômen"
+      ],
+      "objetivoDia": "",
+      "observacaoDia": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade. 40 segundos em séries normais; 45 segundos em bi-séries.",
+      "aquecimento": {
+        "equipamento": "Mobilidade",
+        "tempo": "5 min",
+        "intensidade": ""
+      },
+      "exercicios": [
+        {
+          "ordem": 1,
+          "nome": "Desenvolvimento halter + elevação lateral halter",
+          "esquema": "3x10+10",
+          "series": null,
+          "repeticoes": "3x10+10",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 2,
+          "nome": "Arnold + elevação frontal anilha",
+          "esquema": "3x10+10",
+          "series": null,
+          "repeticoes": "3x10+10",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 3,
+          "nome": "Abd infra unilateral",
+          "esquema": "4x15",
+          "series": null,
+          "repeticoes": "4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 4,
+          "nome": "Abd infra bilateral",
+          "esquema": "4x15",
+          "series": null,
+          "repeticoes": "4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 5,
+          "nome": "Prancha isométrica",
+          "esquema": "3x1 min",
+          "series": null,
+          "repeticoes": "3x1 min",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        }
+      ],
+      "cardio": null,
+      "progressao": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade."
+    },
+    "quarta": {
+      "diaSemana": "quarta",
+      "label": "Quarta-feira",
+      "tipo": "treino",
+      "nome": "Glúteo",
+      "grupos": [
+        "Glúteo"
+      ],
+      "objetivoDia": "",
+      "observacaoDia": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade. 40 segundos em séries normais; 45 segundos em bi-séries.",
+      "aquecimento": {
+        "equipamento": "Mobilidade",
+        "tempo": "5 min",
+        "intensidade": ""
+      },
+      "exercicios": [
+        {
+          "ordem": 1,
+          "nome": "Ostra com band",
+          "esquema": "3x20",
+          "series": null,
+          "repeticoes": "3x20",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 2,
+          "nome": "Abdução Cross",
+          "esquema": "1x15 + 3x12 (2 seg. pico de contração)",
+          "series": null,
+          "repeticoes": "1x15 + 3x12 (2 seg. pico de contração)",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 3,
+          "nome": "Subida no step smith",
+          "esquema": "4x15",
+          "series": null,
+          "repeticoes": "4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 4,
+          "nome": "Elevação pélvica",
+          "esquema": "1x20 + 4x15",
+          "series": null,
+          "repeticoes": "1x20 + 4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 5,
+          "nome": "Coice cross",
+          "esquema": "4x15",
+          "series": null,
+          "repeticoes": "4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 6,
+          "nome": "Krause",
+          "esquema": "4x15",
+          "series": null,
+          "repeticoes": "4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        }
+      ],
+      "cardio": null,
+      "progressao": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade."
+    },
+    "quinta": {
+      "diaSemana": "quinta",
+      "label": "Quinta-feira",
+      "tipo": "descanso",
+      "nome": "Descanso de musculação + AEJ",
+      "grupos": [],
+      "objetivoDia": "",
+      "observacaoDia": "50 min de AEJ.",
+      "aquecimento": null,
+      "exercicios": [],
+      "cardio": null,
+      "progressao": ""
+    },
+    "sexta": {
+      "diaSemana": "sexta",
+      "label": "Sexta-feira",
+      "tipo": "treino",
+      "nome": "Quadríceps + Posterior + Glúteo",
+      "grupos": [
+        "Quadríceps",
+        "Posterior",
+        "Glúteo"
+      ],
+      "objetivoDia": "",
+      "observacaoDia": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade. 40 segundos em séries normais; 45 segundos em bi-séries.",
+      "aquecimento": {
+        "equipamento": "Mobilidade",
+        "tempo": "5 min",
+        "intensidade": ""
+      },
+      "exercicios": [
+        {
+          "ordem": 1,
+          "nome": "Agachamento smith",
+          "esquema": "1x20",
+          "series": null,
+          "repeticoes": "1x20",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 2,
+          "nome": "Agachamento smith + sumô halter",
+          "esquema": "4x10+10",
+          "series": null,
+          "repeticoes": "4x10+10",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 3,
+          "nome": "Leg 45 pés juntos + leg 45 pés afastados",
+          "esquema": "3x12+12",
+          "series": null,
+          "repeticoes": "3x12+12",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 4,
+          "nome": "Cadeira ou mesa flexora + stiff halter",
+          "esquema": "3x12+10",
+          "series": null,
+          "repeticoes": "3x12+10",
+          "descanso": "45s",
+          "biserie": true,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 5,
+          "nome": "Elevação pélvica",
+          "esquema": "1x15 + 4x12 (2 tempos)",
+          "series": null,
+          "repeticoes": "1x15 + 4x12 (2 tempos)",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 6,
+          "nome": "Cadeira extensora",
+          "esquema": "4x10 (2 segundos pico de contração)",
+          "series": null,
+          "repeticoes": "4x10 (2 segundos pico de contração)",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        }
+      ],
+      "cardio": null,
+      "progressao": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade."
+    },
+    "sabado": {
+      "diaSemana": "sabado",
+      "label": "Sábado",
+      "tipo": "treino",
+      "nome": "Upper + ABD",
+      "grupos": [
+        "Upper",
+        "Abdômen"
+      ],
+      "objetivoDia": "",
+      "observacaoDia": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade. 40 segundos em séries normais; 45 segundos em bi-séries.",
+      "aquecimento": {
+        "equipamento": "Alongamento e mobilidade",
+        "tempo": "5 min",
+        "intensidade": ""
+      },
+      "exercicios": [
+        {
+          "ordem": 1,
+          "nome": "Puxador aberto",
+          "esquema": "1x20 + 2x15",
+          "series": null,
+          "repeticoes": "1x20 + 2x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 2,
+          "nome": "Puxador triângulo",
+          "esquema": "3x15",
+          "series": null,
+          "repeticoes": "3x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 3,
+          "nome": "Remada baixa Cross",
+          "esquema": "1x15 + 3x1 (conforme PDF; confirmar repetições com profissional)",
+          "series": null,
+          "repeticoes": "1x15 + 3x1 (conforme PDF; confirmar repetições com profissional)",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 4,
+          "nome": "Rosca direta barra",
+          "esquema": "3x15",
+          "series": null,
+          "repeticoes": "3x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 5,
+          "nome": "Tríceps corda Cross",
+          "esquema": "3x15",
+          "series": null,
+          "repeticoes": "3x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 6,
+          "nome": "Abd solo livre",
+          "esquema": "4x15",
+          "series": null,
+          "repeticoes": "4x15",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 7,
+          "nome": "Prancha isométrica",
+          "esquema": "3x1 min",
+          "series": null,
+          "repeticoes": "3x1 min",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        },
+        {
+          "ordem": 8,
+          "nome": "Prancha isométrica lateral",
+          "esquema": "3x30 segundos cada lado",
+          "series": null,
+          "repeticoes": "3x30 segundos cada lado",
+          "descanso": "40s",
+          "biserie": false,
+          "equipamento": "",
+          "cadencia": "",
+          "intensidade": "",
+          "grupoMuscular": "",
+          "execucao": "",
+          "errosComuns": "",
+          "objetivo": ""
+        }
+      ],
+      "cardio": null,
+      "progressao": "Progredir a carga, executar com amplitude, alongar quando puder e fazer mobilidade."
+    },
+    "domingo": {
+      "diaSemana": "domingo",
+      "label": "Domingo",
+      "tipo": "descanso",
+      "nome": "Descanso de musculação + AEJ",
+      "grupos": [],
+      "objetivoDia": "",
+      "observacaoDia": "50 min de AEJ.",
+      "aquecimento": null,
+      "exercicios": [],
+      "cardio": null,
+      "progressao": ""
+    }
+  },
+  "resumoSemanal": {
+    "volumeGluteo": "3x/semana (segunda, quarta e sexta)",
+    "volumeUpper": "2x/semana (terça e sábado)",
+    "quadriceps": "2x/semana (segunda e sexta)",
+    "abdomen": "2x/semana (terça e sábado)",
+    "cardioEscada": "Não especificado",
+    "aej": "50 min quinta e domingo"
+  },
+  "ordemDiasSemana": [
+    "segunda",
+    "terca",
+    "quarta",
+    "quinta",
+    "sexta",
+    "sabado",
+    "domingo"
+  ],
+  "periodizacao": {
+    "descricao": "Periodização 4",
+    "cardio": "50 min AEJ quinta e domingo",
+    "descanso": "40s normal / 45s bi-série"
+  }
+};
+
+const PROTOCOLO_FASE3 = {
   "versao": "5.0",
   "fase": {
     "id": "fase3",
