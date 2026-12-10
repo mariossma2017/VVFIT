@@ -801,9 +801,9 @@ const PROTOCOLO = {
         {
           "ordem": 3,
           "nome": "Remada baixa Cross",
-          "esquema": "1x15 + 3x1 (conforme PDF; confirmar repetições com profissional)",
+          "esquema": "1x15 + 3x10",
           "series": null,
-          "repeticoes": "1x15 + 3x1 (conforme PDF; confirmar repetições com profissional)",
+          "repeticoes": "1x15 + 3x10",
           "descanso": "40s",
           "biserie": false,
           "equipamento": "",
