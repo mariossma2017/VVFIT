@@ -171,7 +171,9 @@ const Planos = {
     const cfg = DB.getConfig();
     const inicio3 = cfg.fase3Inicio || '2026-11-02';
     const inicio2 = cfg.fase2Inicio || '2026-10-06';
-    if (iso >= inicio3) return this.ATIVO;
+    const inicio4 = cfg.fase4Inicio || '2026-12-10';
+    if (iso >= inicio4) return this.ATIVO;
+    if (iso >= inicio3) return PROTOCOLO_FASE3;
     if (iso >= inicio2) return PROTOCOLO_FASE2;
     const inicio1 = cfg.faseInicio;
     return !inicio1 || iso >= inicio1 ? PROTOCOLO_FASE1 : this.LEGADO;
@@ -448,7 +450,7 @@ function mostrarInstrucoesInstalacao() {
 
 /* ---------------- Migração de dados (registro simplificado por botões) ---------------- */
 const Migracao = {
-  VERSAO_ATUAL: 4,
+  VERSAO_ATUAL: 5,
 
   executar() {
     const atual = DB.getVersaoDados() || 1;
@@ -456,6 +458,7 @@ const Migracao = {
     if (atual < 2) this._migrarParaV2();
     if (atual < 3) this._migrarParaV3();
     if (atual < 4) this._migrarParaV4();
+    if (atual < 5) this._migrarParaV5();
     DB.setVersaoDados(this.VERSAO_ATUAL);
   },
 
@@ -477,6 +480,14 @@ const Migracao = {
    *     (2350 ml) ou vazia — uma meta personalizada pela usuária é mantida.
    *     Os lançamentos de água (vvfit_agua) não são tocados.
    */
+  _migrarParaV5() {
+    const cfg = DB.getConfig();
+    if (!cfg.fase4Inicio) cfg.fase4Inicio = '2026-12-10';
+    DB.setConfig(cfg);
+    const perfil = DB.getPerfil();
+    if (!perfil.metaAguaMl || perfil.metaAguaMl === 3000) { perfil.metaAguaMl = 3500; DB.setPerfil(perfil); }
+  },
+
   _migrarParaV4() {
     const cfg = DB.getConfig();
     if (!cfg.fase2Inicio) cfg.fase2Inicio = '2026-10-06';
