@@ -1,6 +1,6 @@
 /* VV FIT — service worker: cache offline e atualização de versão */
 
-const CACHE_VERSAO = "vvfit-v5.0.1";
+const CACHE_VERSAO = "vvfit-v6.0.0";
 
 const ARQUIVOS_ESSENCIAIS = [
   "./",
