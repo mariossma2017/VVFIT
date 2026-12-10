@@ -31,7 +31,7 @@ function renderPerfil() {
       <p class="texto-suave"><strong>Dias de descanso:</strong> ${base.diasDescanso.map((d) => DIAS_LABEL[d]).join(", ")}</p>
       <p class="texto-suave"><strong>Horário do treino:</strong> ${Util.escapeHtml(perfil.horarioTreino || base.horarioTreinoHabitual)}</p>
       <p class="texto-suave"><strong>Meta de água:</strong> ${((perfil.metaAguaMl || PROTOCOLO.agua.metaMlPadrao) / 1000).toFixed(1)} L/dia${PROTOCOLO.agua.chaMl ? ` + ${PROTOCOLO.agua.chaMl} ml de chá de ${Util.escapeHtml(PROTOCOLO.agua.chaTipo || "")}` : ""}</p>
-      ${PROTOCOLO.macros ? "" : `<p class="texto-suave">A Fase 3 não define metas calóricas ou de macronutrientes — esses números não constam no documento e não são exibidos.</p>`}
+      ${PROTOCOLO.macros ? "" : `<p class="texto-suave">A Fase 4 não define metas calóricas ou de macronutrientes — esses números não constam no documento e não são exibidos.</p>`}
       ${perfil.observacoes ? `<div class="divider"></div><p class="texto-suave"><strong>Observações:</strong> ${Util.escapeHtml(perfil.observacoes)}</p>` : ""}
     </div>
 
@@ -81,14 +81,14 @@ function renderPerfil() {
 /* ================= FASE DO PLANO ================= */
 function renderCardFase() {
   const cfg = DB.getConfig();
-  const inicio = cfg.fase3Inicio || '2026-11-02';
+  const inicio = cfg.fase4Inicio || '2026-12-10';
   const o = PROTOCOLO.orientacoes || {};
   return `
     <p class="texto-suave"><strong>Fase atual:</strong> ${Util.escapeHtml(PROTOCOLO.fase ? PROTOCOLO.fase.nome : "Plano")}</p>
     <p class="texto-suave"><strong>Fonte:</strong> ${Util.escapeHtml(PROTOCOLO.fase ? PROTOCOLO.fase.fonte : "—")}</p>
-    <label for="fase-inicio">Data de início da Fase 3</label>
+    <label for="fase-inicio">Data de início da Fase 4</label>
     <input type="date" id="fase-inicio" value="${inicio || ""}" max="${Util.hojeISO()}">
-    <p class="texto-suave">Datas anteriores seguem a Fase 2 ou Fase 1 conforme as datas configuradas. A Fase 3 começa em 02/11/2026 por padrão; ajuste se necessário.</p>
+    <p class="texto-suave">Datas anteriores seguem as Fases 3, 2 ou 1 conforme as datas configuradas. A Fase 4 começa em 10/12/2026 por padrão; ajuste se necessário.</p>
     <button type="button" class="btn btn-outline btn-pequeno mt-8" id="btn-salvar-fase-inicio">Salvar data de início</button>
     <div class="divider"></div>
     <div class="secao-titulo">Orientações do documento</div>
@@ -127,13 +127,13 @@ function ligarEventosFase() {
     btnFase.addEventListener("click", () => {
       const val = document.getElementById("fase-inicio").value || null;
       const cfg = DB.getConfig();
-      cfg.fase3Inicio = val || '2026-11-02';
-      if (cfg.fase3Inicio < (cfg.fase2Inicio || '2026-10-06')) {
-        mostrarToast('A Fase 3 não pode começar antes da Fase 2.', 'erro');
+      cfg.fase4Inicio = val || '2026-12-10';
+      if (cfg.fase4Inicio < (cfg.fase3Inicio || '2026-11-02')) {
+        mostrarToast('A Fase 4 não pode começar antes da Fase 3.', 'erro');
         return;
       }
       DB.setConfig(cfg);
-      mostrarToast("Data de início da Fase 3 salva.", "sucesso");
+      mostrarToast("Data de início da Fase 4 salva.", "sucesso");
       renderPerfil();
     });
   }
